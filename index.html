@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>EduFlow – School Management Platform</title>
+  <!-- Tailwind CSS is avoided per guidelines; using Vanilla CSS styling -->
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- ApexCharts for modern charts -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- html2pdf.js CDN for saving receipts as PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+  <!-- SIDEBAR OVERLAY FOR MOBILE -->
+  <div id="sb-overlay"></div>
+
+  <!-- ==========================================
+       SIDEBAR NAVIGATION
+       ========================================== -->
+  <nav id="sidebar">
+    <div class="logo-area">
+      <div class="brand">
+        <i data-lucide="graduation-cap" style="width: 28px; height: 28px; stroke-width: 2.2; color: #4ce2a2;"></i>
+        Edu<span>Flow</span>
+      </div>
+      <div class="tagline">School Management Platform</div>
+    </div>
+    
+    <div class="nav-section">
+      <div class="nav-label">Overview</div>
+      <button class="nav-item active" data-page="dashboard">
+        <span class="icon"><i data-lucide="layout-dashboard"></i></span> Dashboard
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Academics</div>
+      <button class="nav-item" data-page="students">
+        <span class="icon"><i data-lucide="users"></i></span> Students
+      </button>
+      <button class="nav-item" data-page="attendance">
+        <span class="icon"><i data-lucide="check-square"></i></span> Attendance
+      </button>
+      <button class="nav-item" data-page="classes">
+        <span class="icon"><i data-lucide="layers"></i></span> Classes
+      </button>
+      <button class="nav-item" data-page="schedule">
+        <span class="icon"><i data-lucide="calendar"></i></span> Schedule
+      </button>
+      <button class="nav-item" data-page="exams">
+        <span class="icon"><i data-lucide="award"></i></span> Exams & Reports
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Finance</div>
+      <button class="nav-item" data-page="fees">
+        <span class="icon"><i data-lucide="wallet"></i></span> Fee Collection <span class="badge" id="fee-badge">5</span>
+      </button>
+      <button class="nav-item" data-page="reports">
+        <span class="icon"><i data-lucide="trending-up"></i></span> Reports
+      </button>
+    </div>
+
+    <div class="nav-section">
+      <div class="nav-label">Communication</div>
+      <button class="nav-item" data-page="messages">
+        <span class="icon"><i data-lucide="message-square"></i></span> Messages <span class="badge" id="msg-badge">3</span>
+      </button>
+      <button class="nav-item" data-page="notices">
+        <span class="icon"><i data-lucide="bell"></i></span> Notice Board
+      </button>
+    </div>
+
+    <div class="nav-section" style="margin-bottom: 20px;">
+      <div class="nav-label">Admin</div>
+      <button class="nav-item" data-page="settings">
+        <span class="icon"><i data-lucide="settings"></i></span> Settings
+      </button>
+    </div>
+
+    <div class="sb-footer">
+      <div class="user-pill">
+        <div class="av-sm">AO</div>
+        <div>
+          <div class="uname">Adaeze Okonkwo</div>
+          <div class="urole">School Admin</div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       MAIN CONTENT CONTAINER
+       ========================================== -->
+  <div id="main">
+    
+    <!-- TOPBAR -->
+    <header id="topbar">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <button id="menu-btn" aria-label="Toggle Sidebar">
+          <i data-lucide="menu"></i>
+        </button>
+        <span class="page-title" id="ptitle">Dashboard</span>
+      </div>
+      
+      <div class="topbar-right">
+        <!-- Theme Toggle Button -->
+        <button class="btn icon-only" id="theme-toggle" aria-label="Toggle Theme">
+          <i data-lucide="sun" id="theme-icon-light"></i>
+          <i data-lucide="moon" id="theme-icon-dark" style="display:none;"></i>
+        </button>
+
+        <!-- Notification Trigger -->
+        <button class="btn icon-only notif-btn" id="notif-btn" aria-label="View Notifications">
+          <i data-lucide="bell"></i>
+          <span class="notif-dot"></span>
+        </button>
+
+        <!-- Action Button -->
+        <button class="btn primary" id="main-action-btn">
+          <i data-lucide="plus"></i>
+          <span class="btn-lbl">Add Student</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT PAGES -->
+    <main id="content">
+      
+      <!-- DASHBOARD PAGE -->
+      <div class="page active" id="page-dashboard">
+        <!-- Content will be rendered dynamically by dashboard.js -->
+      </div>
+
+      <!-- STUDENTS PAGE -->
+      <div class="page" id="page-students">
+        <!-- Content will be rendered dynamically by students.js -->
+      </div>
+
+      <!-- ATTENDANCE PAGE -->
+      <div class="page" id="page-attendance">
+        <!-- Content will be rendered dynamically by attendance.js -->
+      </div>
+
+      <!-- CLASSES PAGE -->
+      <div class="page" id="page-classes">
+        <!-- Content will be rendered dynamically by classes.js -->
+      </div>
+
+      <!-- SCHEDULE PAGE -->
+      <div class="page" id="page-schedule">
+        <!-- Content will be rendered dynamically by schedule.js -->
+      </div>
+
+      <!-- EXAMS PAGE -->
+      <div class="page" id="page-exams">
+        <!-- Content will be rendered dynamically by exams.js -->
+      </div>
+
+      <!-- FEES PAGE -->
+      <div class="page" id="page-fees">
+        <!-- Content will be rendered dynamically by fees.js -->
+      </div>
+
+      <!-- REPORTS PAGE -->
+      <div class="page" id="page-reports">
+        <!-- Content will be rendered dynamically by reports.js -->
+      </div>
+
+      <!-- MESSAGES PAGE -->
+      <div class="page" id="page-messages">
+        <!-- Content will be rendered dynamically by messages.js -->
+      </div>
+
+      <!-- NOTICES PAGE -->
+      <div class="page" id="page-notices">
+        <!-- Content will be rendered dynamically by notices.js -->
+      </div>
+
+      <!-- settings PAGE -->
+      <div class="page" id="page-settings">
+        <!-- Content will be rendered dynamically by settings.js -->
+      </div>
+
+    </main>
+  </div>
+
+  <!-- ==========================================
+       BOTTOM NAVIGATION BAR (MOBILE ONLY)
+       ========================================== -->
+  <nav id="bnav">
+    <div class="bni">
+      <button class="bn active" data-page="dashboard">
+        <span class="bicon"><i data-lucide="layout-dashboard"></i></span>
+        <span class="blbl">Home</span>
+      </button>
+      <button class="bn" data-page="students">
+        <span class="bicon"><i data-lucide="users"></i></span>
+        <span class="blbl">Students</span>
+      </button>
+      <button class="bn" data-page="attendance">
+        <span class="bicon"><i data-lucide="check-square"></i></span>
+        <span class="blbl">Attend.</span>
+      </button>
+      <button class="bn" data-page="fees">
+        <span class="bicon"><i data-lucide="wallet"></i></span>
+        <span class="blbl">Fees</span>
+      </button>
+      <button class="bn" data-page="messages">
+        <span class="bicon"><i data-lucide="message-square"></i></span>
+        <span class="blbl">Messages</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==========================================
+       MODALS CONTAINER (OVERLAYS)
+       ========================================== -->
+  
+  <!-- General Overlay for modals -->
+  <div class="moverlay" id="moverlay-container">
+    <!-- Dynamic Modal will be injected here -->
+  </div>
+
+  <!-- PROFILE SLIDE-OVER (SHEET) -->
+  <div class="slide-over" id="profile-slideover">
+    <!-- Dynamic profile info will be injected here -->
+  </div>
+
+  <!-- GLOBAL TOAST NOTIFICATION -->
+  <div id="toast"></div>
+
+  <!-- APPLICATION CODE -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
